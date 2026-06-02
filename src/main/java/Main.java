@@ -2,6 +2,7 @@ import model.Polaznik;
 import model.ProgramObrazovanja;
 import model.Upis;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.w3c.dom.ls.LSOutput;
 import util.HibernateUtil;
@@ -13,12 +14,52 @@ public class Main {
     public static void main(String... args) {
         Scanner sc = new Scanner(System.in);
         int i;
-        do{
+        HibernateUtil.getSf();
 
-            System.out.println("Izbornik:\n1.DodajPolaznika\n2.Dodaj program obrazovanja\n3.Upis polaznika u program obrazovanja" +
-                    "\n4.Prebaci polaznika iz jednog programa u drugi\n5.Ispis polaznika po odabranom PO\n6.Zatvor");
+            do {
+                System.out.println("Izbornik:\n1.DodajPolaznika\n2.Dodaj program obrazovanja\n3.Upis polaznika u program obrazovanja" +
+                        "\n4.Prebaci polaznika iz jednog programa u drugi\n5.Ispis polaznika po odabranom PO\n6.Zatvor");
+                i = sc.nextInt();
+                sc.nextLine();
+                if(i == 1) {
+                    System.out.println("Upisi ime polaznika:\n");
+                    String inptIme = sc.nextLine();
+                    System.out.println("Unesi prezime polaznika:\n");
+                    String inptPrezime = sc.nextLine();
+                    dodajPolaznika(inptIme, inptPrezime);
+                }else if(i == 2) {
+                    System.out.println("Unesi naziv programa obrazovanja:\n");
+                    String inptNaziv = sc.nextLine();
+                    System.out.println("Unesi CSVET:\n");
+                    int inptCsvet = sc.nextInt();
+                    sc.nextLine();
+                    dodajPO(inptNaziv, inptCsvet);
+                }else if(i == 3) {
+                    System.out.println("Unesi ID polaznika:\n");
+                    int inputID = sc.nextInt();
+                    sc.nextLine();
+                    System.out.println("Unesi ID programa obrazovanja:\n");
+                    int inputPOID = sc.nextInt();
+                    sc.nextLine();
+                    upisiPolaznikaUPO(inputID, inputPOID);
+                }else if(i == 4) {
+                    System.out.println("Unesi ime polaznika:\n");
+                    String inputIme = sc.nextLine();
+                    System.out.println("Unesi prezime polaznika:\n");
+                    String inputPrezime = sc.nextLine();
+                    System.out.println("Unesi naziv trenutnog programa obrazovanja:\n");
+                    String inputTrenutni = sc.nextLine();
+                    System.out.println("Unesi novi program obrazovanja:\n");
+                    String inputNovi = sc.nextLine();
+                    prebacivanjePolaznika(inputIme, inputPrezime, inputTrenutni, inputNovi);
+                }else if(i == 5) {
+                    System.out.println("Unesi naziv programa obrazovanja:\n");
+                    String inputNaziv = sc.nextLine();
+                    listaPolaznikaPoProgramuObrazovanja(inputNaziv);
+                }else{i=0;}
+            } while (i != 0);
 
-        } while(i != 6);
+            HibernateUtil.shutdown();
     }
 
     public static void dodajPolaznika(String ime, String prezime) {
