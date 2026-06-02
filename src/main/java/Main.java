@@ -1,9 +1,12 @@
 import model.Polaznik;
 import model.ProgramObrazovanja;
+import model.Upis;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.w3c.dom.ls.LSOutput;
 import util.HibernateUtil;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -51,4 +54,55 @@ public class Main {
                 }
             }
         }
+
+    public static void upisiPolaznikaUPO(int polaznikID, int programObrazovanjaID) {
+        try(Session sess = HibernateUtil.getSf().openSession()) {
+            Transaction trans = sess.beginTransaction();
+            try{
+                Polaznik polaznik = sess.get(Polaznik.class, polaznikID);
+                ProgramObrazovanja PO = sess.get(ProgramObrazovanja.class, programObrazovanjaID);
+                Upis upis = new Upis();
+                upis.setPolaznik(polaznik);
+                upis.setProgramObrazovanja(PO);
+                sess.persist(upis);
+                trans.commit();
+                System.out.println("Polaznik je dodan u program obrazovanja!");
+            }catch(Exception e) {
+                trans.rollback();
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public static void prebacivanjePolaznika(String ime, String prezime, String nazivTrenutnogPrograma, String nazivNovogPO) {
+        try(Session sess = HibernateUtil.getSf().openSession()) {
+            Transaction trans = sess.beginTransaction();
+            try{
+                Polaznik polaznik = sess.createQuery("FROM Polaznik WHERE ime = :ime AND prezime = :prezime", Polaznik.class)
+                        .setParameter("ime", ime)
+                        .setParameter("prezime", prezime)
+                        .getSingleResult();
+
+                ProgramObrazovanja noviPO = sess.createQuery("FROM ProgramObrazovanja WHERE naziv = :naziv", ProgramObrazovanja.class)
+                        .setParameter("naziv", nazivNovogPO)
+                        .getSingleResult();
+
+                List<Upis> upisi = polaznik.getUpisi();
+                Upis upis = null;
+                for(Upis u : upisi) {
+                    if(u.getProgramObrazovanja().getNaziv().equals(nazivTrenutnogPrograma) ) {
+                        upis = u;
+                        break;
+                    }
+                }
+                upis.setProgramObrazovanja(noviPO);
+                trans.commit();
+                System.out.println("polaznik " + polaznik.getIme() +" "+ polaznik.getPrezime() + " je uspjesno upisan u " +
+                         noviPO.getNaziv()+ " a ispisan iz " +nazivTrenutnogPrograma);
+            }catch(Exception e) {
+                trans.rollback();
+                e.printStackTrace();
+            }
+        }
+    }
 }

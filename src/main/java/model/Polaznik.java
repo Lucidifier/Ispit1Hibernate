@@ -18,6 +18,7 @@ public class Polaznik {
     public Polaznik() {
     }
 
+
     @OneToMany(mappedBy = "polaznik")
     private List<Upis> upisi = new ArrayList<>();
 
@@ -44,5 +45,9 @@ public class Polaznik {
 
     public void setPrezime(String prezime) {
         this.prezime = prezime;
+    }
+
+    public List<Upis> getUpisi() {
+        return upisi;
     }
 }
