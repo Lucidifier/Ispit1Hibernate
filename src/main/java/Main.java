@@ -105,4 +105,18 @@ public class Main {
             }
         }
     }
+
+    public static void listaPolaznikaPoProgramuObrazovanja(String nazivPO) {
+        try(Session sess = HibernateUtil.getSf().openSession()) {
+                ProgramObrazovanja po = sess.createQuery("FROM ProgramObrazovanja WHERE naziv = :naziv", ProgramObrazovanja.class)
+                        .setParameter("naziv", nazivPO)
+                        .getSingleResult();
+                List<Upis> upisi = po.getUpisi();
+                for(Upis u : upisi) {
+                    System.out.println(u.getPolaznik().getIme()+" "+u.getPolaznik().getPrezime());
+                }
+            }catch(Exception e) {
+                e.printStackTrace();
+            }
+        }
 }
