@@ -5,11 +5,12 @@ import jakarta.persistence.*;
 @Entity
 public class Upis {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "UpisID")
     private int id;
 
     @ManyToOne
-    @JoinColumn(name = "IDPolaznik")
+    @JoinColumn(name = "IDPOlaznik")
     private Polaznik polaznik;
 
     @ManyToOne

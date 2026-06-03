@@ -8,11 +8,14 @@ import java.util.List;
 @Entity
 public class Polaznik {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "PolaznikID")
     private int id;
 
+    @Column(name = "Ime")
     private String ime;
 
+    @Column(name = "Prezime")
     private String prezime;
 
     public Polaznik() {

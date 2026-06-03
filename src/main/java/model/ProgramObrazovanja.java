@@ -6,13 +6,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@Table(name = "ProgramObrazovanja")
 public class ProgramObrazovanja {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private int id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ProgramObrazovanjaID")
+    private Integer id;
 
+    @Column(name = "Naziv")
     private String naziv;
 
+    @Column(name = "CSVET")
     private int csvet;
 
     @OneToMany(mappedBy = "programObrazovanja")

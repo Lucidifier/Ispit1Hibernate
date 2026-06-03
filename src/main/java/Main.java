@@ -22,38 +22,38 @@ public class Main {
                 i = sc.nextInt();
                 sc.nextLine();
                 if(i == 1) {
-                    System.out.println("Upisi ime polaznika:\n");
+                    System.out.println("Upisi ime polaznika:");
                     String inptIme = sc.nextLine();
-                    System.out.println("Unesi prezime polaznika:\n");
+                    System.out.println("Unesi prezime polaznika:");
                     String inptPrezime = sc.nextLine();
                     dodajPolaznika(inptIme, inptPrezime);
                 }else if(i == 2) {
-                    System.out.println("Unesi naziv programa obrazovanja:\n");
+                    System.out.println("Unesi naziv programa obrazovanja:");
                     String inptNaziv = sc.nextLine();
-                    System.out.println("Unesi CSVET:\n");
+                    System.out.println("Unesi CSVET:");
                     int inptCsvet = sc.nextInt();
                     sc.nextLine();
                     dodajPO(inptNaziv, inptCsvet);
                 }else if(i == 3) {
-                    System.out.println("Unesi ID polaznika:\n");
+                    System.out.println("Unesi ID polaznika:");
                     int inputID = sc.nextInt();
                     sc.nextLine();
-                    System.out.println("Unesi ID programa obrazovanja:\n");
+                    System.out.println("Unesi ID programa obrazovanja:");
                     int inputPOID = sc.nextInt();
                     sc.nextLine();
                     upisiPolaznikaUPO(inputID, inputPOID);
                 }else if(i == 4) {
-                    System.out.println("Unesi ime polaznika:\n");
+                    System.out.println("Unesi ime polaznika:");
                     String inputIme = sc.nextLine();
-                    System.out.println("Unesi prezime polaznika:\n");
+                    System.out.println("Unesi prezime polaznika:");
                     String inputPrezime = sc.nextLine();
-                    System.out.println("Unesi naziv trenutnog programa obrazovanja:\n");
+                    System.out.println("Unesi naziv trenutnog programa obrazovanja:");
                     String inputTrenutni = sc.nextLine();
-                    System.out.println("Unesi novi program obrazovanja:\n");
+                    System.out.println("Unesi novi program obrazovanja:");
                     String inputNovi = sc.nextLine();
                     prebacivanjePolaznika(inputIme, inputPrezime, inputTrenutni, inputNovi);
                 }else if(i == 5) {
-                    System.out.println("Unesi naziv programa obrazovanja:\n");
+                    System.out.println("Unesi naziv programa obrazovanja:");
                     String inputNaziv = sc.nextLine();
                     listaPolaznikaPoProgramuObrazovanja(inputNaziv);
                 }else{i=0;}
